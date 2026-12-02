@@ -1453,7 +1453,7 @@ class DriveCard(CardWidget):
         state = None if unlocked else conversion_state(drive["path"])
         if unlocked:
             status = CaptionLabel(f"● Unlocked · {mount['mp']}", self)
-            status.setStyleSheet("color: #13b3a4;")
+            status.setStyleSheet("color: #8a63e0;")  # the icon's purple, lighter to read on dark
         elif state:
             what = "Converting" if state == "converting" else "Turning back into a folder"
             status = CaptionLabel(f"◐ {what} wasn't finished", self)
@@ -2033,7 +2033,7 @@ def main():
     if not (FROZEN and sys.platform == "darwin"):
         app.setWindowIcon(QIcon(str(ICON)))
     setTheme(THEMES[load_settings()["theme"]])
-    setThemeColor(QColor("#13b3a4"))
+    setThemeColor(QColor("#7b4fd6"))  # the icon's purple
     w = Cloak()
     install_power_hook(app, w.on_power)
     app.aboutToQuit.connect(w.drives.lock_all)
